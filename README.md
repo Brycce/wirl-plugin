@@ -22,7 +22,7 @@ Or from inside a Claude Code session:
 
 wirl's tools need you signed in. Run `/mcp` inside Claude Code, choose wirl, and follow the steps in the browser. No key or token goes into any file of the plugin.
 
-The page you are sent to has a box, "Also give it full access". Leave it unticked and Claude can deploy, preview, read logs and roll back, but sharing an app, changing who can open it and deleting it are refused: the tool says so and names the page where you do it yourself. Tick it to let Claude do those too.
+After you allow it, Claude can build, deploy, share and manage connections as you; it can never make a tool public, add members or make tokens.
 
 ## What needs a terminal
 
