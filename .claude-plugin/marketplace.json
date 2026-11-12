@@ -1,0 +1,15 @@
+{
+  "name": "wirl",
+  "description": "wirl: deploy and share internal apps from your coding agent.",
+  "owner": {
+    "name": "wirl",
+    "url": "https://wirl.dev"
+  },
+  "plugins": [
+    {
+      "name": "wirl",
+      "source": "./",
+      "description": "Deploy and share internal apps from your coding agent: the wirl server and a skill that says what runs on wirl."
+    }
+  ]
+}

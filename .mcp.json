@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wirl": {
+      "type": "http",
+      "url": "https://app.wirl.dev/mcp"
+    }
+  }
+}

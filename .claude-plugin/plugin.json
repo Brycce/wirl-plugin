@@ -1,0 +1,12 @@
+{
+  "name": "wirl",
+  "version": "0.2.8",
+  "description": "Deploy and share internal apps from your coding agent: a URL colleagues can open, with company sign-in, a database and vaulted API keys already wired up.",
+  "author": {
+    "name": "wirl",
+    "url": "https://wirl.dev"
+  },
+  "homepage": "https://wirl.dev",
+  "repository": "https://github.com/Brycce/wirl-plugin",
+  "license": "MIT"
+}
