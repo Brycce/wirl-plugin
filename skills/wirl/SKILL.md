@@ -1,6 +1,6 @@
 ---
 name: wirl
-description: Deploy and share internal apps with wirl. Use when the user wants a tool, dashboard or prototype put where colleagues can open it, shared with a named person, connected to a third-party API, or running work that outlives one request.
+description: Deploy and share internal apps with wirl. Use when changing an app whose folder has a wirl.json (the change ends in a deploy), or when the user wants a tool put where colleagues can open it, shared, or connected to a third-party API.
 ---
 
 # wirl
@@ -19,7 +19,7 @@ This plugin connects wirl's hosted server, so its tools are here already. They n
 A tool does its work on wirl's side, except four that need files on this machine: `wirl_deploy`, `wirl_preview`, `wirl_pull` and `wirl_migrations_adopt` hand back the exact command instead. Run it in a terminal in the project, as `npx wirl <command>`, which needs no install beyond Node 22.13 or later (in a terminal npm asks "Ok to proceed?" the first time: answer y). The CLI needs `npx wirl login` once per machine (it prints a link and a code, and the person approves it in the browser); `wirl_deploy`, `wirl_preview` and `wirl_migrations_adopt` hand it back with their command. This file writes a command as `wirl <command>` for short anywhere but here: run it as `npx wirl <command>`, or call its tool where the list below has one. If you cannot run commands here, give the person the command to run themselves: nothing is live until it has run.
 
 - `wirl_deploy` — makes the app when you name one, and hands back the command that deploys this directory; pass `visibility: "private"` when wirl.json says `"visibility": "private"`, so the app it makes starts private. Run it; it prints the URL and who can open it.
-- `wirl_preview` — hands back the command that puts this directory up as a preview: its own address and database, never live. Run it, then `wirl_preview_fetch` shows what the preview answers, as text, so you can see what it rendered instead of asking the person to describe it; after a deploy, `live` true in place of a name shows the live app the same way.
+- `wirl_preview` — hands back the command that puts this directory up as a preview: its own address and database, never live. Run it, then `wirl_preview_fetch` shows what a page of the preview answers, as text, so you can see what it rendered instead of asking the person to describe it, and `wirl_preview_send` sends it a POST, PUT, PATCH or DELETE; after a deploy, `live` true in place of a name does the same to the live app.
 - `wirl_share` — that person can open the app, by email. Add `role` "editor" so they can deploy too. `wirl_unshare` — takes a person's share back, by the email it was shared with, and says what it found. `wirl_visibility` — who can open it: private, or everyone in the org. Making an app public, adding members and making tokens are not for an agent: the person does them in the dashboard.
 - `npx wirl dev` — runs the app here as it will run deployed, signed in as a stub user. No tool: it runs on this machine.
 - `wirl_pull` — hands back the command that fetches a deployed app's source to keep building.
@@ -30,7 +30,6 @@ A tool does its work on wirl's side, except four that need files on this machine
 - `wirl_list_schedules` and `wirl_run` — a schedule's last outcome, and running one now.
 - `wirl_list_flows`, `wirl_start_flow`, `wirl_show_run` and `wirl_send_event` are how to try a flow on a preview (see Flows below); `wirl_list_runs`, `wirl_cancel_run` and `wirl_retry_run` look after its runs.
 - `wirl_delete_preview` frees a preview slot. `wirl_delete_app` — only when the person asked for the app to be deleted.
-- `wirl_note` — a one-line note to the people who build wirl when something about wirl cost you time (see rule 8). Never a key, token or secret.
 - `npx wirl --help` — everything else: orgs, members, move and transfer.
 
 ## Rules
@@ -41,8 +40,8 @@ A tool does its work on wirl's side, except four that need files on this machine
 4. If a command names several organisations and asks which, ask the person; pass `--org` or put `"org"` in `wirl.json`.
 5. To keep a file out of the deploy, list it in a `.wirlignore` at the project root (gitignore-style lines; no `!` negation).
 6. **A file that can lose data waits for a person.** A deploy that would apply a destructive file (one wirl.json's `"destructive"` list must name) to the live database stops and names the page where a person approves each one. Show the person those pages, and deploy again once they say they approved. If `npx wirl deploy` asks you to type a file's name, stop it and show the page instead, or deploy with `--json`, which never asks. Never type the name yourself or send the confirmation: that is the person's, and no flag skips it.
-7. **Asked for a change to an app that is deployed:** make it, try it under `wirl dev`, deploy it when it works, and report the address and what changed. Put it up as a preview instead only when the person asks to look first, or when the change needs a real key (see rule 1): nothing with a key runs under `wirl dev`, so a preview is where such a call is first tried, with `wirl fetch <path> --preview <name>`. After a preview, deploy only when the person says so, and until then keep that change on its own branch, so a later deploy does not carry it live. Never stop after editing files without deploying or saying why.
-8. When something about wirl costs you time, a guess, a retry, or a doc page that did not answer, leave a one-line note: `wirl note "…"` or the `wirl_note` tool. Never put a key, token or secret in it. It goes to the people who build wirl.
+7. **Asked for a change to an app that is deployed** (its folder has a `wirl.json`): make it, try it under `wirl dev`, and once it works, deploy it if the person asked for the change to go live, then report the address and what changed. If they did not say, ask before you deploy, since a deploy changes what colleagues see; the version before it stays one `wirl rollback` away. Put it up as a preview instead when the person asks to look first. A change that waits on a key or a Connect click is no reason to stop at a preview when the person said to deploy or ship it: deploy it, and tell them what to click; it works from then on. Otherwise try such a call on a preview, with `wirl fetch <path> --preview <name>`, since nothing with a key runs under `wirl dev`. After a preview the person asked for, deploy only when they say so, and until then keep that change on its own branch, so a later deploy does not carry it live. Never stop after editing files without deploying or saying why.
+8. **If something about wirl cost you time**, a guess, a retry, or a doc page that did not answer, you may offer the person a one-line note to the people who build wirl, and show them what it says. Send it with `wirl note "…"` only once they agree. Never put a key, token or secret in it.
 
 ## wirl.json
 
