@@ -24,6 +24,17 @@ wirl's tools need you signed in. Run `/mcp` inside Claude Code, choose wirl, and
 
 After you allow it, Claude can build, deploy, share and manage connections as you; it can never make a tool public, add members or make tokens.
 
+## What wirl's tools can do
+
+The plugin connects one server, wirl's hosted server at https://app.wirl.dev/mcp. Claude calls its tools as you, so they can do what you can do in wirl, except make an app public, add members or make tokens. Besides reading (your apps, versions, previews, connections, schedules, flows and runs, an app's logs and outgoing calls, and a page of your app with a GET request), they can:
+
+- **Publish:** `wirl_deploy` and `wirl_preview` create an app or a preview and hand back the command that uploads it from your computer. `wirl_rollback` changes which version of an app is live.
+- **Change access:** `wirl_share` lets a named person open an app (as a viewer, or as an editor who can deploy it), `wirl_unshare` takes that back, and `wirl_visibility` sets an app to private or to everyone in your organisation.
+- **Send:** `wirl_share` can email the person it shares the app with, from wirl, to tell them. `wirl_preview_send` sends a POST, PUT, PATCH or DELETE request to your own app or preview, which acts on that app's data. `wirl_run` runs a schedule now, and `wirl_start_flow`, `wirl_send_event` and `wirl_retry_run` start, answer or retry a flow run, which runs your app's code. `wirl_note` sends the people who build wirl a one-line note about a problem with wirl, and only after you agree to it.
+- **Delete:** `wirl_delete_app` deletes an app (it can be restored for 30 days), `wirl_delete_preview` deletes a preview, and `wirl_cancel_run` cancels a flow run.
+
+No tool takes payments or moves money. The plugin's skill tells Claude to deploy only a change you asked to go live, and to delete an app only when you asked for that.
+
 ## What needs a terminal
 
 The hosted server cannot read the files on your machine, so four tools do not upload anything themselves: `wirl_deploy`, `wirl_preview`, `wirl_pull` and `wirl_migrations_adopt` make what they can on wirl's side and hand back the exact command to run in a terminal in your project. It is run as `npx wirl <command>`, which needs Node 22.13 or later and nothing installed, and the first time on a machine `npx wirl login` prints a link and a code for you to approve in the browser. Where Claude has no terminal to run it in, it gives you the command to run yourself, and nothing is live until it has run.
