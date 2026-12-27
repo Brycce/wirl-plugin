@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "wirl",
+  "displayName": "Wirl",
+  "version": "0.2.15",
+  "description": "Deploy and share internal apps from Antigravity: a URL colleagues can open, with company sign-in, a database and stored API keys built in.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Put the app in this folder on Wirl so my team can open it",
+    "Build a tool my team can use to track customer follow-ups, and show me a preview on Wirl",
+    "Check the logs of my Wirl app and explain what is failing"
+  ],
+  "author": {
+    "name": "wirl",
+    "url": "https://wirl.dev"
+  },
+  "homepage": "https://docs.wirl.dev",
+  "repository": "https://github.com/Brycce/wirl-plugin",
+  "license": "MIT",
+  "keywords": ["wirl", "deploy", "hosting", "internal-tools", "sharing", "database", "mcp"]
+}
