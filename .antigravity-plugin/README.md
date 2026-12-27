@@ -4,8 +4,8 @@ Wirl puts the internal tool you just built at a URL your colleagues can open, wi
 
 ## Set up
 
-1. Add the plugin. Until it is in the Marketplace, run this in a terminal: `agy plugin install https://github.com/Brycce/wirl-plugin`
-2. Sign in to Wirl. In the Antigravity App, open **Plugins > Installed**, choose Wirl and sign in. In the Antigravity CLI, run `/plugin`, open wirl under Installed and choose **Sign in**. Your browser opens, you allow access, and you paste the code it shows you back into Antigravity if it asks for one.
+1. Add the plugin. Until it is in the Marketplace, run this in a terminal, or ask Antigravity to run it: `git clone --depth 1 https://github.com/Brycce/wirl-plugin ~/.gemini/config/plugins/wirl`. If you have the Antigravity CLI, `agy plugin install https://github.com/Brycce/wirl-plugin` does the same.
+2. Sign in to Wirl. In the Antigravity App, open **Plugins > Installed**, choose Wirl and sign in; if Wirl is not listed, restart Antigravity. In the Antigravity CLI, run `/plugin`, open wirl under Installed and choose **Sign in**. Your browser opens, you allow access, and you paste the code it shows you back into Antigravity if it asks for one.
 
 You need a Wirl account, which you can make while signing in. No key or token goes into any file of the plugin.
 

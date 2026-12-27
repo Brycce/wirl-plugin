@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "wirl",
   "displayName": "Wirl",
-  "version": "0.2.15",
+  "version": "0.2.16",
   "description": "Deploy and share internal apps from Antigravity: a URL colleagues can open, with company sign-in, a database and stored API keys built in.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
