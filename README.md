@@ -18,6 +18,10 @@ Or from inside a Claude Code session:
     /plugin marketplace add Brycce/wirl-plugin
     /plugin install wirl@wirl
 
+## Other agents
+
+The same repository is a plugin for other tools too: its root holds an [Agent Plugins](https://agent-plugins.org) package, which Cursor, Grok Build, GitHub Copilot, VS Code and Kiro read. Where a tool lets you add a plugin from a GitHub repository, give it `Brycce/wirl-plugin`. Where it takes only an MCP server, give it `https://app.wirl.dev/mcp` (Streamable HTTP) and sign in when the browser opens. The tools do the same things whichever agent calls them.
+
 ## Sign in
 
 wirl's tools need you signed in. Run `/mcp` inside Claude Code, choose wirl, and follow the steps in the browser. No key or token goes into any file of the plugin.
